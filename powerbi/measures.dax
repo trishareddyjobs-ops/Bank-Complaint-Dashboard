@@ -1,0 +1,67 @@
+// Create each measure with Home > New measure. Paste ONE at a time, in this order.
+
+Complaints = COUNTROWS ( fact_complaints )
+
+Timely % = DIVIDE ( SUM ( fact_complaints[is_timely] ), [Complaints] )
+
+Relief % =
+DIVIDE (
+    CALCULATE (
+        [Complaints],
+        fact_complaints[company_response] IN { "Closed with monetary relief", "Closed with non-monetary relief" }
+    ),
+    [Complaints]
+)
+
+Last Full Month =
+VAR LastDay = CALCULATE ( MAX ( fact_complaints[date_key] ), ALL ( fact_complaints ) )
+RETURN IF ( LastDay = EOMONTH ( LastDay, 0 ), LastDay, EOMONTH ( LastDay, -1 ) )
+
+Complaints 12M =
+VAR EndDate = [Last Full Month]
+RETURN
+    CALCULATE (
+        [Complaints],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[date_key] > EOMONTH ( EndDate, -12 ),
+        dim_date[date_key] <= EndDate
+    )
+
+Complaints Prior 12M =
+VAR EndDate = EOMONTH ( [Last Full Month], -12 )
+RETURN
+    CALCULATE (
+        [Complaints],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[date_key] > EOMONTH ( EndDate, -12 ),
+        dim_date[date_key] <= EndDate
+    )
+
+Change % = DIVIDE ( [Complaints 12M] - [Complaints Prior 12M], [Complaints Prior 12M] )
+
+Timely % 12M =
+VAR EndDate = [Last Full Month]
+RETURN
+    CALCULATE (
+        [Timely %],
+        REMOVEFILTERS ( dim_date ),
+        dim_date[date_key] > EOMONTH ( EndDate, -12 ),
+        dim_date[date_key] <= EndDate
+    )
+
+// Checking and savings only: deposits do not reflect the size of a card or mortgage business.
+Deposit Complaints 12M =
+CALCULATE (
+    [Complaints 12M],
+    dim_product[product] = "Checking or savings account",
+    NOT ISBLANK ( dim_company[deposits_billions] )
+)
+
+Complaints per $1B Deposits =
+DIVIDE ( [Deposit Complaints 12M], SUM ( dim_company[deposits_billions] ) )
+
+Rank by Rate =
+IF (
+    HASONEVALUE ( dim_company[company_name] ) && NOT ISBLANK ( [Complaints per $1B Deposits] ),
+    RANKX ( ALLSELECTED ( dim_company[company_name] ), [Complaints per $1B Deposits],, DESC )
+)

@@ -1,0 +1,15 @@
+product_key,product,issue
+1,Checking or savings account,Closing an account
+2,Checking or savings account,Managing an account
+3,Checking or savings account,Opening an account
+4,Checking or savings account,Problem caused by your funds being low
+5,Checking or savings account,Problem with a lender or other company charging your account
+6,Credit card,Fees or interest
+7,Credit card,Getting a credit card
+8,Credit card,"Other features, terms, or problems"
+9,Credit card,Problem when making payments
+10,Credit card,Problem with a purchase shown on your statement
+11,Mortgage,Applying for a mortgage or refinancing an existing mortgage
+12,Mortgage,Closing on a mortgage
+13,Mortgage,Struggling to pay mortgage
+14,Mortgage,Trouble during payment process

@@ -1,0 +1,5 @@
+check_name,failing_rows
+Every clean complaint reached the fact table,0
+No duplicate complaint IDs,0
+No bank listed under two names,0
+No negative days to company,0

@@ -1,0 +1,7 @@
+{
+  "name": "Bank Complaints",
+  "dataColors": ["#257DE0", "#EC4647", "#9C9C9C", "#1B5AA6", "#F0A35E", "#5B8E7D"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257DE0"
+}

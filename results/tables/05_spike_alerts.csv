@@ -1,0 +1,15 @@
+month_start,company_name,product,issue,complaints,usual_level,times_usual
+2026-11-01,Bank E,Checking or savings account,Opening an account,10,3.2,3.2
+2026-11-01,Bank F,Credit card,Getting a credit card,18,7.6,2.4
+2026-08-01,Bank D,Checking or savings account,Problem with a lender or other company charging your account,33,4.8,6.8
+2026-05-01,Bank B,Mortgage,Applying for a mortgage or refinancing an existing mortgage,14,7.0,2.0
+2026-04-01,Bank B,Checking or savings account,Problem caused by your funds being low,18,8.3,2.2
+2025-11-01,Bank C,Credit card,"Other features, terms, or problems",13,6.4,2.0
+2025-11-01,Bank C,Credit card,Problem with a purchase shown on your statement,24,12.0,2.0
+2025-08-01,Bank H,Checking or savings account,Managing an account,10,4.1,2.4
+2025-08-01,Bank C,Checking or savings account,Closing an account,15,7.3,2.0
+2025-06-01,Bank B,Credit card,"Other features, terms, or problems",20,7.5,2.7
+2025-05-01,Bank E,Mortgage,Trouble during payment process,11,4.3,2.6
+2025-03-01,Bank F,Mortgage,Struggling to pay mortgage,13,4.3,3.1
+2025-03-01,Bank C,Credit card,Getting a credit card,15,7.0,2.1
+2024-12-01,Bank F,Checking or savings account,Opening an account,14,6.4,2.2

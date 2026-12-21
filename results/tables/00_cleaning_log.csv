@@ -1,0 +1,7 @@
+step,row_count
+Raw rows,33901
+Duplicate rows removed,336
+Bank names corrected,1697
+Impossible sent dates blanked,25
+Missing or non-US states set to NA,336
+Final complaints,33565
